@@ -1,0 +1,204 @@
+.room-card-horizontal {
+    display: flex;
+    background: var(--white);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    height: auto;
+    min-height: 260px;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.room-card-horizontal:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: var(--primary);
+}
+
+.card-image-wrapper {
+    flex: 0 0 40%;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.room-card-horizontal:hover .card-image {
+    transform: scale(1.05);
+}
+
+.urgency-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ef4444;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(239, 68, 68, 0.3);
+    letter-spacing: 0.02em;
+}
+
+.card-content {
+    flex: 1;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-header-row {
+    margin-bottom: 0.75rem;
+}
+
+.card-title-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--secondary);
+    letter-spacing: -0.01em;
+}
+
+.card-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #fff8eb;
+    padding: 6px 12px;
+    border-radius: 2rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #b45309;
+}
+
+.review-count {
+    font-size: 0.75rem;
+    color: #d97706;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.card-desc {
+    color: var(--text);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    /* Removed line-clamp to show full description */
+    white-space: pre-line;
+    /* Preserve line breaks if any */
+}
+
+.card-amenities {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.amenity-item-circle {
+    width: 36px;
+    height: 36px;
+    background-color: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 50%;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.amenity-item-circle:hover {
+    background-color: var(--primary);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.no-amenities {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.card-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 1.25rem;
+}
+
+.card-price-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.price-symbol {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+.price-amount {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--secondary);
+    line-height: 1;
+}
+
+.price-period {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.view-btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+@media (max-width: 900px) {
+    .card-image-wrapper {
+        flex: 0 0 45%;
+    }
+}
+
+@media (max-width: 768px) {
+    .room-card-horizontal {
+        flex-direction: column;
+        height: auto;
+        border-radius: 1rem;
+    }
+
+    .card-image-wrapper {
+        height: 220px;
+        flex: none;
+    }
+
+    .card-content {
+        padding: 1.5rem;
+    }
+
+    .card-title {
+        font-size: 1.35rem;
+    }
+}

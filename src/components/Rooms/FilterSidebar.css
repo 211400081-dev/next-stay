@@ -1,0 +1,128 @@
+.filter-sidebar {
+    background: var(--white);
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.filter-header h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin: 0;
+}
+
+.clear-filter-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.clear-filter-btn:hover {
+    background: #eff6ff;
+    text-decoration: underline;
+}
+
+.filter-group h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--secondary);
+    letter-spacing: -0.01em;
+}
+
+.filter-divider {
+    height: 1px;
+    background-color: #f1f5f9;
+    margin: 1.75rem 0;
+}
+
+.price-slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.price-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.range-slider {
+    width: 100%;
+    accent-color: var(--primary);
+    height: 6px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.checkbox-label:hover {
+    color: var(--primary);
+}
+
+.checkbox-label input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary);
+    border-radius: 6px;
+    border: 2px solid #e2e8f0;
+    cursor: pointer;
+}
+
+.capitalize {
+    text-transform: capitalize;
+}
+
+.no-filters-msg {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-style: italic;
+    margin: 0;
+}
+
+@media (max-width: 1024px) {
+    .filter-sidebar {
+        position: static;
+        margin-bottom: 2rem;
+        border-radius: 1rem;
+    }
+}

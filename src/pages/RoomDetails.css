@@ -1,0 +1,448 @@
+.room-hero {
+    height: 70vh;
+    /* Increased height for premium feel */
+    min-height: 550px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: none;
+    /* Disable transition to prevent flicker-induced blur perception */
+    filter: none !important;
+    -webkit-filter: blur(0px) !important;
+}
+
+.room-hero-overlay {
+    width: 100%;
+    height: 100%;
+    /* Use a centered radial gradient for better focus and depth without clouding the whole image */
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.6) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+}
+
+.room-hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    /* Stronger shadow for HD feel */
+    letter-spacing: -0.02em;
+}
+
+.room-hero-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--white);
+}
+
+.thumbnail-container {
+    display: flex;
+    gap: 1rem;
+    margin-top: -3rem;
+    /* Overlap hero */
+    position: relative;
+    z-index: 10;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+}
+
+.thumbnail {
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    border: 2px solid var(--white);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.thumbnail.active {
+    border-color: var(--primary);
+    transform: scale(1.05);
+}
+
+.room-content-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    padding-top: 1rem;
+}
+
+/* Info Grid */
+.info-grid {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #f8fafc;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #f1f5f9;
+}
+
+.info-card h4 {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.info-card p {
+    font-weight: 600;
+    color: var(--secondary);
+    margin: 0;
+}
+
+.text-primary {
+    color: var(--primary);
+}
+
+.info-section h2 {
+    font-size: 1.5rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+}
+
+.info-section p {
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.info-divider {
+    height: 1px;
+    background-color: #e2e8f0;
+    margin: 2rem 0;
+}
+
+.amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+
+.amenity-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* Reviews Section */
+.reviews-section {
+    margin-top: 1rem;
+}
+
+.overall-rating-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fffbeb;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    border: 1px solid #fef3c7;
+}
+
+.overall-rating-badge span {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #92400e;
+}
+
+.overall-rating-badge small {
+    color: #b45309;
+    font-weight: 500;
+}
+
+.ratings-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    background: #f8fafc;
+    padding: 2rem;
+    border-radius: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.breakdown-item {
+    display: grid;
+    grid-template-columns: 100px 1fr 30px;
+    align-items: center;
+    gap: 1rem;
+}
+
+.breakdown-item label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+.breakdown-item span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e293b;
+    text-align: right;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.review-card {
+    padding: 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.2s;
+}
+
+.review-card:hover {
+    background-color: #f8fafc;
+}
+
+.sort-controls select {
+    cursor: pointer;
+    background-color: white;
+    color: var(--secondary);
+    font-weight: 500;
+    transition: border-color 0.2s;
+}
+
+.sort-controls select:hover {
+    border-color: var(--primary);
+}
+
+.show-more-reviews {
+    background-color: white;
+    border: 2px solid #e2e8f0;
+    color: var(--secondary);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.show-more-reviews:hover {
+    background-color: #f8fafc;
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.review-user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-placeholder {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-meta {
+    flex: 1;
+}
+
+.user-meta h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: #1e293b;
+}
+
+.user-meta span {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.review-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #f8fafc;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+.review-comment {
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.empty-reviews {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #f8fafc;
+    border-radius: 1rem;
+    color: #94a3b8;
+}
+
+.empty-reviews p {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
+
+/* Booking Sidebar */
+.booking-sidebar-wrapper {
+    position: relative;
+}
+
+.booking-card {
+    position: sticky;
+    top: 100px;
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+.booking-header {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+    gap: 0.25rem;
+}
+
+.booking-header .price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+.booking-header .per-night {
+    color: var(--text-light);
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.date-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.date-field,
+.guest-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.date-field label,
+.guest-field label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-light);
+}
+
+.date-field input,
+.guest-field input {
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    width: 100%;
+}
+
+.price-breakdown {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text);
+}
+
+.price-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: var(--secondary);
+    font-size: 1.1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.reserve-btn {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1rem;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 900px) {
+    .room-content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-card {
+        position: static;
+        margin-top: 2rem;
+    }
+}
