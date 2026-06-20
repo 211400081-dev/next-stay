@@ -1,4 +1,5 @@
-# React + Vite
+# Next-Stay Hotel Management System (Deployment Triggered)
+<!-- Trigger Vercel Build -->
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
